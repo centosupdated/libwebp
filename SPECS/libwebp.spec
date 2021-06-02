@@ -2,7 +2,7 @@
 
 Name:          libwebp
 Version:       1.0.0
-Release:       3%{?dist}
+Release:       5%{?dist}
 URL:           http://webmproject.org/
 Summary:       Library and tools for the WebP graphics format
 # Additional IPR is licensed as well. See PATENTS file for details
@@ -12,6 +12,10 @@ Source1:       libwebp_jni_example.java
 Patch0:        rhbz-1956829.patch
 Patch1:        rhbz-1956843.patch
 Patch2:        rhbz-1956919.patch
+Patch3:        rhbz-1956853.patch
+Patch4:        rhbz-1956856.patch
+Patch5:        rhbz-1956917.patch
+Patch6:        rhbz-1956868.patch
 
 BuildRequires: libjpeg-devel
 BuildRequires: libpng-devel
@@ -143,6 +147,9 @@ cp swig/*.jar swig/*.so %{buildroot}/%{_libdir}/%{name}-java/
 
 
 %changelog
+* Thu May 27 2021 Martin Stransky <stransky@redhat.com> - 1.0.0-5
+- Added fixes for rhbz#1956853, rhbz#1956856, rhbz#1956868, rhbz#1956917
+
 * Mon May 17 2021 Martin Stransky <stransky@redhat.com> - 1.0.0-3
 - Added fixes for rhbz#1956829, rhbz#1956843, rhbz#1956919
 
