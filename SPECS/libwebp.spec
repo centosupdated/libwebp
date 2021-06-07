@@ -1,7 +1,7 @@
 %global _hardened_build 1
 Name:		libwebp
 Version:	0.3.0
-Release:	7%{?dist}
+Release:	10%{?dist}
 Group:		Development/Libraries
 URL:		http://webmproject.org/
 Summary:	Library and tools for the WebP graphics format
@@ -11,6 +11,9 @@ Source0:	http://webp.googlecode.com/files/%{name}-%{version}.tar.gz
 Source1:	libwebp_jni_example.java	
 Patch0:		libwebp-0.3.0-endian-check.patch
 Patch1:		libwebp-0.3.0-endian-check2.patch
+Patch2:         rhbz-1956829.patch
+Patch3:         rhbz-1956843.patch
+Patch4:         rhbz-1956919.patch
 BuildRequires:	libjpeg-devel libpng-devel libtool swig 
 BuildRequires:  giflib-devel
 BuildRequires:  libtiff-devel
@@ -62,6 +65,9 @@ Java bindings for libwebp.
 %setup -q
 %patch0 -p1 -b .endian
 %patch1 -p1 -b .endian2
+%patch2 -p1 -b .rhbz-1956829
+%patch3 -p1 -b .rhbz-1956843
+%patch4 -p1 -b .rhbz-1956919
 
 %build
 mkdir -p m4
@@ -123,7 +129,11 @@ cp swig/*.jar swig/*.so %{buildroot}/%{_libdir}/%{name}-java/
 %doc libwebp_jni_example.java
 %{_libdir}/%{name}-java/
 
+
 %changelog
+* Mon May 17 2021 Martin Stransky <stransky@redhat.com> - 0.3.0-10
+- Added fixes for rhbz#1956829, rhbz#1956843, rhbz#1956919
+
 * Tue Feb 21 2017 Martin Stransky <stransky@redhat.com> - 0.3.0-7
 - Added libwebp dependency to libwebp-tools
 
