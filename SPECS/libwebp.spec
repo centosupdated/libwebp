@@ -1,7 +1,7 @@
 %global _hardened_build 1
 Name:		libwebp
 Version:	0.3.0
-Release:	10%{?dist}
+Release:	11%{?dist}
 Group:		Development/Libraries
 URL:		http://webmproject.org/
 Summary:	Library and tools for the WebP graphics format
@@ -14,6 +14,7 @@ Patch1:		libwebp-0.3.0-endian-check2.patch
 Patch2:         rhbz-1956829.patch
 Patch3:         rhbz-1956843.patch
 Patch4:         rhbz-1956919.patch
+Patch5:         mozilla-1819244.patch
 BuildRequires:	libjpeg-devel libpng-devel libtool swig 
 BuildRequires:  giflib-devel
 BuildRequires:  libtiff-devel
@@ -68,6 +69,7 @@ Java bindings for libwebp.
 %patch2 -p1 -b .rhbz-1956829
 %patch3 -p1 -b .rhbz-1956843
 %patch4 -p1 -b .rhbz-1956919
+%patch5 -p1 -b .mozilla-1819244
 
 %build
 mkdir -p m4
@@ -131,6 +133,9 @@ cp swig/*.jar swig/*.so %{buildroot}/%{_libdir}/%{name}-java/
 
 
 %changelog
+* Wed Apr 26 2023 Martin Stransky <stransky@redhat.com> - 0.3.0-11
+- Added fix for mzbz#1819244
+
 * Mon May 17 2021 Martin Stransky <stransky@redhat.com> - 0.3.0-10
 - Added fixes for rhbz#1956829, rhbz#1956843, rhbz#1956919
 
