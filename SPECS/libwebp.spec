@@ -2,7 +2,7 @@
 
 Name:          libwebp
 Version:       1.2.0
-Release:       3%{?dist}
+Release:       6%{?dist}
 URL:           http://webmproject.org/
 Summary:       Library and tools for the WebP graphics format
 # Additional IPR is licensed as well. See PATENTS file for details
@@ -10,6 +10,7 @@ License:       BSD
 Source0:       http://downloads.webmproject.org/releases/webp/%{name}-%{version}.tar.gz
 Source1:       libwebp_jni_example.java
 Patch0:        libwebp-freeglut.patch
+Patch1:        mozilla-1819244.patch
 
 BuildRequires: libjpeg-devel
 BuildRequires: libpng-devel
@@ -32,6 +33,7 @@ images more efficiently.
 
 %package tools
 Summary:       The WebP command line tools
+Requires:      %{name}%{?_isa} = %{version}-%{release}
 
 %description tools
 WebP is an image format that does lossy compression of digital
@@ -143,6 +145,12 @@ cp swig/*.jar swig/*.so %{buildroot}/%{_libdir}/%{name}-java/
 
 
 %changelog
+* Wed Apr 26 2023 Martin Stransky <stransky@redhat.com> - 1.2.0-6
+- Fix tools subpackage dependency
+
+* Wed Apr 26 2023 Martin Stransky <stransky@redhat.com> - 1.2.0-4
+- Added fix for mzbz#1819244
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.2.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
